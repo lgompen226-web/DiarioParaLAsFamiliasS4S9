@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IA en primarIA · Información para las familias · Sesiones 4 a 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d2244;
+    --bg2:#14305c;
+    --card:#1a3a6e;
+    --gold:#f59e0b;
+    --gold-soft:#fcd34d;
+    --ink:#f4f6fb;
+    --mute:#b9c4d8;
+    --line:#2d4f88;
+    --ok:#34d399;
+    --head:'Baloo 2','Trebuchet MS','Segoe UI Rounded',system-ui,sans-serif;
+    --body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#071733}
+  body{font-family:var(--body);color:var(--ink);font-size:17px;line-height:1.5;display:flex;justify-content:center;-webkit-text-size-adjust:100%}
+  #app{
+    width:100%;max-width:480px;height:100dvh;display:flex;flex-direction:column;background:var(--bg);
+    padding-top:env(safe-area-inset-top,0px);
+  }
+  main{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .screen{display:none;padding:22px 20px 28px}
+  .screen.on{display:block}
+
+  h1{font-family:var(--head);font-weight:800;font-size:2.35rem;line-height:1.02;letter-spacing:-.01em}
+  h2{font-family:var(--head);font-weight:800;font-size:1.65rem;line-height:1.1;margin-bottom:6px}
+  h3{font-family:var(--head);font-weight:700;font-size:1.12rem;line-height:1.2;color:var(--gold-soft);margin:22px 0 6px}
+  p{margin-bottom:12px}
+  .mute{color:var(--mute)}
+  .small{font-size:.88rem}
+  .gold{color:var(--gold)}
+  .meta{font-size:.92rem;color:var(--mute);margin-bottom:16px}
+
+  /* Portada */
+  .brand{font-family:var(--head);font-weight:700;font-size:.95rem;color:var(--gold);margin-bottom:10px}
+  .lead{font-size:1.1rem;margin:14px 0 6px}
+  .banner{
+    background:var(--gold);color:#241500;border-radius:14px;padding:14px 16px;margin:18px 0 6px;
+    font-weight:700;line-height:1.35
+  }
+  .banner small{display:block;font-weight:600;margin-top:4px;opacity:.85}
+
+  /* Recorrido de las tres sesiones: secuencia real, por eso va numerada */
+  .path{position:relative;margin:22px 0 8px;padding-left:46px}
+  .path:before{content:"";position:absolute;left:17px;top:18px;bottom:30px;width:3px;background:var(--line);border-radius:2px}
+  .node{
+    position:relative;display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;
+    padding:0 0 18px;cursor:pointer;min-height:44px
+  }
+  .node .dot{
+    position:absolute;left:-46px;top:0;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#241500;
+    font-family:var(--head);font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center
+  }
+  .node b{display:block;font-family:var(--head);font-size:1.18rem;line-height:1.15}
+  .node span{display:block;color:var(--mute);font-size:.93rem}
+  .node:active b,.node:hover b{color:var(--gold-soft)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .tile{
+    background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:left;color:inherit;
+    font:inherit;cursor:pointer;min-height:84px
+  }
+  .tile .ic{font-size:1.5rem;display:block;margin-bottom:4px}
+  .tile b{font-family:var(--head);font-size:1rem;line-height:1.15;display:block}
+  .tile:active{border-color:var(--gold)}
+
+  /* Bloques de contenido */
+  .quiet{border-left:4px solid var(--gold);padding:2px 0 2px 14px;margin:14px 0}
+  .box{background:var(--bg2);border-radius:12px;padding:14px 16px;margin:14px 0}
+  .box.nodev{border:1px solid var(--ok)}
+  .box.nodev b{color:var(--ok)}
+  ul.clean{list-style:none}
+  ul.clean li{padding:7px 0 7px 22px;position:relative;border-bottom:1px solid var(--line)}
+  ul.clean li:last-child{border-bottom:0}
+  ul.clean li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+  .rev{
+    display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);
+    color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px;font:inherit;
+    font-weight:700;cursor:pointer;min-height:48px
+  }
+  .rev i{font-style:normal;color:var(--gold);font-size:1.3rem;transition:transform .15s}
+  .rev[aria-expanded="true"]{border-color:var(--gold);border-bottom-left-radius:0;border-bottom-right-radius:0}
+  .rev[aria-expanded="true"] i{transform:rotate(45deg)}
+  .revbody{display:none;background:var(--bg2);border:1px solid var(--gold);border-top:0;border-radius:0 0 12px 12px;padding:14px 14px 4px}
+  .revbody.on{display:block}
+
+  .btn{
+    display:flex;align-items:center;gap:10px;background:var(--gold);color:#241500;text-decoration:none;font-weight:800;
+    border-radius:12px;padding:12px 14px;margin:10px 0;min-height:48px;line-height:1.25
+  }
+  .btn .pl{flex:none;width:30px;height:30px;border-radius:50%;background:#241500;color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+  .btn small{display:block;font-weight:600;opacity:.85}
+  .film{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+  .film b{font-family:var(--head);font-size:1.15rem}
+  .q{font-weight:700}
+
+  /* Barra inferior y licencia */
+  nav#bar{
+    display:none;flex:none;background:var(--bg2);border-top:1px solid var(--line);padding:8px 10px;gap:8px
+  }
+  nav#bar.on{display:flex}
+  nav#bar button{
+    flex:1;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    font:inherit;font-weight:700;cursor:pointer
+  }
+  nav#bar button#btnhome{flex:none;width:58px;font-size:1.25rem;border-color:var(--gold)}
+  nav#bar button:disabled{opacity:.35;cursor:default}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--gold-soft);outline-offset:2px}
+
+  footer#lic{
+    flex:none;background:#081a38;color:var(--mute);font-size:.74rem;line-height:1.35;text-align:center;
+    padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px))
+  }
+  footer#lic .cc{
+    display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border:1.5px solid var(--gold-soft);
+    border-radius:50%;font-size:.62rem;font-weight:800;color:var(--gold-soft);margin:0 .3em;vertical-align:middle
+  }
+  footer#lic b{color:var(--gold-soft);font-weight:700}
+  .full{display:none}
+  footer#lic.isfull .full{display:block}
+  footer#lic.isfull .short{display:none}
+  @media (min-width:481px){ #app{border-left:1px solid var(--line);border-right:1px solid var(--line)} }
+</style>
+</head>
+<body>
+<div id="app">
+<main>
+
+<!-- ===== PORTADA ===== -->
+<section class="screen on" id="inicio" data-title="Inicio">
+  <div class="brand">CEIP San Fernando · 5.º y 6.º de Primaria</div>
+  <h1>IA en primarIA</h1>
+  <p class="lead">Qué hemos hecho de la sesión 4 a la 9 y la película con la que cerramos el primer trimestre.</p>
+
+  <div class="banner">
+    Ningún alumno ha usado un ordenador, una tableta o un móvil, ni ha entrado en ninguna cuenta.
+    <small>Cuando ha habido IA en pantalla, la manejaba el profesor en la pizarra digital y los grupos salían por turnos.</small>
+  </div>
+
+  <div class="path">
+    <button class="node" data-go="s4"><span class="dot">4</span><b>¿Qué es un dato?</b><span>Sesión 4 · 5 y 8 de octubre</span></button>
+    <button class="node" data-go="s5"><span class="dot">5</span><b>La IA en acción: Quick, Draw!</b><span>Sesión 5</span></button>
+    <button class="node" data-go="s6"><span class="dot">6</span><b>¿Dónde está la IA en nuestra vida?</b><span>Sesión 6</span></button>
+    <button class="node" data-go="s7"><span class="dot">7</span><b>El detective de fuentes</b><span>Sesión 7</span></button>
+    <button class="node" data-go="s8"><span class="dot">8</span><b>El arte de preguntar</b><span>Sesión 8</span></button>
+    <button class="node" data-go="s9"><span class="dot">9</span><b>¿Inteligente de verdad o solo lo parece?</b><span>Sesión 9</span></button>
+    <button class="node" data-go="walle"><span class="dot">🎬</span><b>Aprende con el cine: WALL·E</b><span>Cierre del primer trimestre</span></button>
+  </div>
+
+  <div class="grid">
+    <button class="tile" data-go="feria"><span class="ic">🔬</span><b>6.º prepara la Feria de la Ciencia</b></button>
+    <button class="tile" data-go="safe"><span class="ic">🔒</span><b>Pantallas, datos y cuentas</b></button>
+    <button class="tile" data-go="videos"><span class="ic">▶️</span><b>Vídeos que hemos visto</b></button>
+    <button class="tile" data-go="casa"><span class="ic">🏠</span><b>Para hablar en casa</b></button>
+    <button class="tile" data-go="viene"><span class="ic">🔭</span><b>Lo que viene</b></button>
+    <a class="tile" href="https://lgompen226-spec.github.io/DiarioSesiones1a3/" target="_blank" rel="noopener" style="text-decoration:none;display:block"><span class="ic">⏪</span><b>Sesiones 1 a 3</b></a>
+  </div>
+</section>
+
+<!-- ===== SESIÓN 4 ===== -->
+<section class="screen" id="s4" data-title="Sesión 4">
+  <h2>Sesión 4 · ¿Qué es un dato?</h2>
+  <p class="meta">5.º: 5 de octubre · 6.º: 8 de octubre</p>
+
+  <div class="box nodev"><b>Dispositivos de los alumnos: ninguno.</b> Tarjetas de papel y la pizarra dividida en cuatro.</div>
+
+  <h3>Qué hicimos</h3>
+  <p>En pequeño grupo, los niños clasificaron tarjetas en cuatro tipos de dato: <b>imagen</b>, <b>sonido</b>, <b>número</b> y <b>palabra</b>. Una foto de un perro, un ladrido, la temperatura de hoy, un mensaje a un amigo. Entre ellas había tarjetas trampa que no encajaban en un solo montón.</p>
+
+  <button class="rev" aria-expanded="false">Qué salió en 5.º <i>+</i></button>
+  <div class="revbody">
+    <p>Como todas las tarjetas tenían dibujo, el alumnado las veía todas como imagen y además como otra cosa: el marcador de un partido era imagen y número; el perro que ladra, imagen y sonido. Al final, muchas tarjetas acabaron amontonadas en el centro de la pizarra.</p>
+    <p>No era un error. Para una máquina, la foto de un termómetro es una imagen; sacar de ella la temperatura exige un paso más. Sin saberlo, estaban mirando como mira una IA.</p>
+  </div>
+
+  <button class="rev" aria-expanded="false">Qué salió en 6.º <i>+</i></button>
+  <div class="revbody">
+    <p>Simplificamos la actividad con ejemplos escritos en tiza junto a cada tipo. Salió más ordenada, pero varias tarjetas acabaron justo sobre la línea entre dos tipos: el vídeo, la voz, el marcador.</p>
+    <p>Esa es la lección: muchas de las IA que usan a diario mezclan varios tipos de datos a la vez.</p>
+  </div>
+
+  <h3>Qué nos llevamos</h3>
+  <div class="quiet">
+    <p>Un dato es un trozo de información. Una IA no piensa: busca parecidos entre lo que le llega y los ejemplos con los que aprendió. Con buenos ejemplos acierta; si le faltan o están mal elegidos, se equivoca.</p>
+  </div>
+
+  <div class="box">
+    <p><b>Un control corto de repaso.</b> Después de esta sesión hicimos una prueba breve sobre las cuatro primeras sesiones, para ver si los conceptos se estaban asentando antes de seguir. Hubo tres niveles, para que nadie se quedara fuera por la lectura, y los errores no restaban.</p>
+  </div>
+</section>
+
+<!-- ===== SESIÓN 5 ===== -->
+<section class="screen" id="s5" data-title="Sesión 5">
+  <h2>Sesión 5 · La IA en acción: Quick, Draw!</h2>
+  <p class="meta">Primera vez que la clase ve una IA funcionando</p>
+
+  <div class="box nodev"><b>Dispositivos de los alumnos: ninguno propio.</b> Dibujaban por turnos en la pizarra digital de clase. El juego no pide cuenta ni datos.</div>
+
+  <h3>Qué hicimos</h3>
+  <p>Quick, Draw! es un juego de Google: te pide que dibujes algo y una IA intenta adivinarlo en 20 segundos. Lo convertimos en una competición por <b>cuatro equipos</b>. Por turnos, alguien de cada equipo salía a dibujar y cada acierto de la máquina sumaba un punto en la pizarra.</p>
+  <p>Antes de empezar, cada uno apostó a mano alzada si la máquina acertaría más de la mitad.</p>
+
+  <h3>Qué nos llevamos</h3>
+  <div class="quiet">
+    <p>La máquina aprendió de millones de dibujos hechos por personas de todo el mundo. Por eso acierta lo que casi todo el mundo dibuja parecido y falla lo raro. No piensa: compara con lo que ya ha visto.</p>
+  </div>
+  <p>La pregunta del final: si le borráramos todos sus ejemplos, ¿sabría reconocer algo?</p>
+
+  <a class="btn" href="https://www.youtube.com/watch?v=M6N2nd_na-Q" target="_blank" rel="noopener"><span class="pl">▶</span><span>«¿Cómo es Quick, Draw!?»<small>Vídeo de la sesión · se abre en YouTube</small></span></a>
+</section>
+
+<!-- ===== SESIÓN 6 ===== -->
+<section class="screen" id="s6" data-title="Sesión 6">
+  <h2>Sesión 6 · ¿Dónde está la IA en nuestra vida?</h2>
+  <p class="meta">Sesión de debate</p>
+
+  <div class="box nodev"><b>Dispositivos de los alumnos: ninguno.</b> Tarjetas de papel y la pizarra digital para la puesta en común.</div>
+
+  <h3>Qué hicimos</h3>
+  <p>Empezamos con un fragmento de <i>Cortocircuito</i>, la película del robot que pide «¡más datos!» a gritos. Después, en pequeño grupo, clasificaron 24 tarjetas de objetos y aplicaciones del día a día según cuánta IA llevan: <b>nada</b>, <b>un poco</b> o <b>mucha</b>. Las tarjetas dudosas provocaron las mejores discusiones.</p>
+  <p>Al final, debate con tres preguntas: ¿cuál de estas aplicaciones sabe más de vosotros?, ¿os parece justo que recojan datos sin avisar? y, si pudierais apagar la IA de una sola cosa, ¿cuál sería?</p>
+
+  <h3>Qué nos llevamos</h3>
+  <div class="quiet">
+    <p>La IA ya está en nuestra vida, en sitios que no imaginábamos. Y se alimenta de datos que muchas veces recoge sin pedir permiso.</p>
+  </div>
+
+  <a class="btn" href="https://www.youtube.com/watch?v=NeAMwSu6fy4" target="_blank" rel="noopener"><span class="pl">▶</span><span>Fragmento de «Cortocircuito»<small>Vídeo de la sesión · se abre en YouTube</small></span></a>
+</section>
+
+<!-- ===== SESIÓN 7 ===== -->
+<section class="screen" id="s7" data-title="Sesión 7">
+  <h2>Sesión 7 · El detective de fuentes</h2>
+  <p class="meta">Cómo analiza un documento una IA</p>
+
+  <div class="box nodev"><b>Dispositivos de los alumnos: ninguno.</b> El profesor maneja NotebookLM con su cuenta y lo proyecta. Los grupos dictan las preguntas.</div>
+
+  <h3>Qué hicimos</h3>
+  <p>NotebookLM es una herramienta de Google que solo responde a partir de los documentos que le das. El profesor le cargó un texto sobre el pulpo. Cada grupo sacaba una tarjeta con una pregunta, apostaba si la IA podría contestarla y salía a dictarla.</p>
+  <p>Unas preguntas estaban en el texto y otras eran trampa: cosas que no aparecían en él.</p>
+
+  <h3>Qué nos llevamos</h3>
+  <div class="quiet">
+    <p>Una IA así solo sabe lo que le das. Cuando la pregunta no está en el documento, dice que no lo encuentra. Y, si responde, señala de qué parte del texto lo ha sacado. Sus límites los decidimos nosotros.</p>
+  </div>
+</section>
+
+<!-- ===== SESIÓN 8 ===== -->
+<section class="screen" id="s8" data-title="Sesión 8">
+  <h2>Sesión 8 · El arte de preguntar</h2>
+  <p class="meta">Primeros prompts con Gemini</p>
+
+  <div class="box nodev"><b>Dispositivos de los alumnos: ninguno.</b> Gemini lo usa solo el profesor, con su cuenta, proyectado para toda la clase.</div>
+
+  <h3>Qué hicimos</h3>
+  <p>Un <b>prompt</b> es la instrucción que le damos a una IA. En pequeño grupo construyeron prompts con tarjetas: qué quiero que haga, sobre qué tema, para quién, en qué formato, con qué tono y de qué extensión.</p>
+  <p>Después, en la pizarra, el profesor escribía en Gemini primero una pregunta floja («Explica los volcanes») y luego la versión completa del grupo. Comparamos las dos respuestas en voz alta.</p>
+
+  <h3>Qué nos llevamos</h3>
+  <div class="quiet">
+    <p>La respuesta vale lo que vale la pregunta. Una instrucción floja da una respuesta floja.</p>
+  </div>
+  <p>Se fueron a casa con una pregunta escrita para la sesión siguiente: ¿la IA entiende lo que le preguntamos o solo predice qué palabra viene después?</p>
+
+  <a class="btn" href="https://www.youtube.com/watch?v=FN2RM-CHkuI" target="_blank" rel="noopener"><span class="pl">▶</span><span>«Exact Instructions Challenge»<small>Vídeo de la sesión · se abre en YouTube</small></span></a>
+</section>
+
+<!-- ===== SESIÓN 9 ===== -->
+<section class="screen" id="s9" data-title="Sesión 9">
+  <h2>Sesión 9 · ¿Inteligente de verdad o solo lo parece?</h2>
+  <p class="meta">Sesión de debate</p>
+
+  <div class="box nodev"><b>Dispositivos de los alumnos: ninguno.</b> Tarjetas de casos y una balanza en papel.</div>
+
+  <h3>Qué hicimos</h3>
+  <p>Hasta ahora habían visto a la IA dibujar, buscar en documentos y responder preguntas. En todas parecía muy lista. Esta vez tocaba preguntarse si lo es de verdad.</p>
+  <p>En pequeño grupo colocaron 24 casos reales en una balanza con dos platillos: <b>«Es inteligencia de verdad»</b> o <b>«Solo lo parece»</b>. Cada caso había que defenderlo con razones, no con opiniones sueltas. Después, cada grupo salió a la pizarra a defender un caso, y tras cada uno se desvelaba qué ocurre por dentro de la máquina.</p>
+
+  <h3>Qué nos llevamos</h3>
+  <div class="quiet">
+    <p>La IA es muy buena en tareas concretas para las que ha visto muchísimos datos. Pero no comprende lo que hace, no quiere nada y no siente nada. Parecer inteligente no es lo mismo que serlo.</p>
+  </div>
+</section>
+
+<!-- ===== WALL·E ===== -->
+<section class="screen" id="walle" data-title="Aprende con el cine">
+  <h2>Aprende con el cine · WALL·E</h2>
+  <p class="meta">Cierre del primer trimestre</p>
+
+  <div class="box nodev"><b>Dispositivos de los alumnos: ninguno.</b> La película, proyectada para toda la clase.</div>
+
+  <h3>Qué hicimos</h3>
+  <p>Cerramos el trimestre con <i>WALL·E</i> (2008): un pequeño robot que limpia una Tierra abandonada mientras la humanidad vive en una nave donde las máquinas lo hacen todo por ella.</p>
+  <p>Después de verla, repasamos el trimestre con una pregunta por cada sesión, buscando en la película ejemplos de lo que habíamos aprendido: algoritmos, datos, máquinas que siguen órdenes al pie de la letra.</p>
+
+  <h3>La pregunta del trimestre</h3>
+  <div class="quiet">
+    <p>¿Preferirías ser WALL·E, AUTO (el piloto automático que decide por todos) o el capitán de la nave? No hay respuesta correcta, pero sí buenas razones.</p>
+  </div>
+</section>
+
+<!-- ===== FERIA DE LA CIENCIA ===== -->
+<section class="screen" id="feria" data-title="Feria de la Ciencia">
+  <h2>6.º prepara la Feria de la Ciencia</h2>
+  <p class="meta">Feria de la Ciencia de Sevilla · mayo</p>
+
+  <p>El alumnado de 6.º está preparando un stand para la Feria de la Ciencia de Sevilla. Allí explicará a visitantes de todas las edades lo que ha aprendido en el proyecto.</p>
+
+  <h3>Qué van a contar</h3>
+  <ul class="clean">
+    <li>Qué es un algoritmo, con el juego del cartero.</li>
+    <li>Cómo se entrena una máquina con datos.</li>
+    <li>Qué tipos de datos existen: imágenes, sonidos, números y palabras.</li>
+    <li>Una demostración en directo con Quick, Draw!, para que el público vea cómo la IA acierta, cómo se equivoca y por qué.</li>
+  </ul>
+
+  <div class="box">
+    <p><b>¿Por qué Quick, Draw!?</b> En un stand hay que ir rápido y sobre seguro: funciona sin cuentas, no necesita cámaras y cualquiera puede probarlo en un minuto. Otras herramientas, como Teachable Machine, las trabajaremos en clase, donde hay tiempo.</p>
+  </div>
+
+  <div class="quiet">
+    <p>Explicar algo a un desconocido es la mejor prueba de que se ha entendido. Por eso para nosotros el stand es también una forma de evaluar.</p>
+  </div>
+</section>
+
+<!-- ===== PANTALLAS, DATOS Y CUENTAS ===== -->
+<section class="screen" id="safe" data-title="Pantallas, datos y cuentas">
+  <h2>Pantallas, datos y cuentas</h2>
+  <p class="meta">Lo que hay y lo que no hay</p>
+
+  <h3>En estas sesiones</h3>
+  <ul class="clean">
+    <li>Ningún alumno ha usado ordenador, tableta ni móvil, ni ha entrado en ninguna cuenta.</li>
+    <li>Quick, Draw! se jugó en la pizarra digital de clase, sin cuenta y sin datos personales.</li>
+    <li>NotebookLM y Gemini los maneja solo el profesor, con su cuenta, proyectados para toda la clase. Los niños dictan; el profesor escribe.</li>
+  </ul>
+
+  <h3>Lo que viene en el segundo trimestre</h3>
+  <p>Por primera vez, el alumnado trabajará con ordenadores del colegio, siempre en grupo, con el profesor delante y con herramientas que no piden datos personales. Para entrenar una IA con Teachable Machine usaremos imágenes preparadas de antemano, nunca fotos de sus caras.</p>
+
+  <h3>Cuentas y privacidad</h3>
+  <ul class="clean">
+    <li>La única herramienta que pide cuenta individual es Google Classroom, con el correo @g.educaand.es de la Junta de Andalucía.</li>
+    <li>Esas cuentas están dentro del convenio Junta–Google: sin publicidad y sin que los datos del alumnado se usen para entrenar modelos de IA.</li>
+    <li>El resto de herramientas se usan sin cuenta individual o con cuentas gestionadas por el profesor.</li>
+  </ul>
+</section>
+
+<!-- ===== VÍDEOS ===== -->
+<section class="screen" id="videos" data-title="Vídeos">
+  <h2>Vídeos que hemos visto</h2>
+  <p class="meta">Los proyecta el profesor, se ven entre todos y se comentan</p>
+
+  <p>Son vídeos de apoyo, no la explicación en sí. Se abren en YouTube fuera de esta página, y allí pueden aparecer anuncios o sugerencias de otros vídeos.</p>
+
+  <h3>Sesión 5 · Quick, Draw!</h3>
+  <a class="btn" href="https://www.youtube.com/watch?v=M6N2nd_na-Q" target="_blank" rel="noopener"><span class="pl">▶</span><span>«¿Cómo es Quick, Draw!?»<small>Cómo funciona el juego</small></span></a>
+
+  <h3>Sesión 6 · La IA en nuestra vida</h3>
+  <a class="btn" href="https://www.youtube.com/watch?v=NeAMwSu6fy4" target="_blank" rel="noopener"><span class="pl">▶</span><span>Fragmento de «Cortocircuito»<small>El robot que pide más datos</small></span></a>
+
+  <h3>Sesión 8 · El arte de preguntar</h3>
+  <a class="btn" href="https://www.youtube.com/watch?v=FN2RM-CHkuI" target="_blank" rel="noopener"><span class="pl">▶</span><span>«Exact Instructions Challenge»<small>Instrucciones al pie de la letra</small></span></a>
+
+  <div class="box">
+    <p><b>Sobre este último.</b> Es un vídeo en inglés, pero se entiende con las imágenes: unos niños dan instrucciones a un adulto para hacer un sándwich, y él las cumple exactamente como se las dicen. Es lo mismo que le pasa a una IA con un prompt mal escrito.</p>
+  </div>
+</section>
+
+<!-- ===== EN CASA ===== -->
+<section class="screen" id="casa" data-title="Para hablar en casa">
+  <h2>Para hablar en casa</h2>
+  <p class="meta">Temas de debate, sin deberes y sin examen</p>
+
+  <p>Cada tema sale de lo que se ha trabajado en clase. No hay respuesta correcta: lo que interesa es que los hijos expliquen por qué piensan lo que piensan, y que las familias cuenten también su opinión.</p>
+
+  <h3>¿Quién sabe más de ti?</h3>
+  <p>¿Tu mejor amigo, tu familia o la aplicación que más usas? ¿Qué sabe cada uno y cómo lo ha sabido?</p>
+
+  <h3>¿Una IA sabe más que nosotros?</h3>
+  <p>Una IA solo sabe lo que ha visto en sus datos. ¿Qué cosas sabemos nosotros que no están escritas en ningún sitio?</p>
+
+  <h3>¿Cómo se pide bien una cosa?</h3>
+  <p>Probad a explicar en casa cómo se hace una tarea sencilla, como poner la mesa, como si se lo dijerais a una máquina que lo hace todo al pie de la letra. ¿Qué pasos se os olvidan?</p>
+
+  <h3>¿Entiende o solo lo parece?</h3>
+  <p>Cuando un asistente de voz o un chat responde muy bien, ¿significa que entiende lo que le decimos? ¿Cómo podríamos comprobarlo?</p>
+
+  <h3>Para jugar juntos</h3>
+  <p>Quick, Draw! se puede jugar en casa desde el navegador, sin registrarse: <b>quickdraw.withgoogle.com</b>. Los dibujos se guardan de forma anónima en la colección con la que aprende el juego. Comprobad juntos qué dibujos acierta siempre y cuáles le cuestan, y preguntaos por qué.</p>
+
+  <h3>Para ver en familia</h3>
+  <div class="film">
+    <b>Big Hero 6</b> <span class="mute">(2014)</span>
+    <p>Baymax, un robot sanitario, aprende observando a las personas que cuida.</p>
+    <p class="q">Para hablar después: ¿qué le pasa a Baymax cuando le falta información?</p>
+  </div>
+  <div class="film">
+    <b>El robot salvaje</b> <span class="mute">(2024)</span>
+    <p>Roz, un robot de fábrica, despierta en una isla para la que nadie lo había preparado.</p>
+    <p class="q">Para hablar después: si a Roz solo le hubieran enseñado cosas de fábricas, ¿habría sobrevivido?</p>
+  </div>
+  <div class="film">
+    <b>Cortocircuito</b> <span class="mute">(1986)</span>
+    <p>Número 5, un robot militar, empieza a comportarse como si estuviera vivo y no para de pedir «más datos».</p>
+    <p class="q">Para hablar después: ¿qué aprende Número 5 de lo que lee? ¿Y qué no puede aprender así?</p>
+  </div>
+  <div class="film">
+    <b>WALL·E</b> <span class="mute">(2008)</span>
+    <p>La vimos en clase. Merece una segunda vez en casa, ahora fijándose en AUTO, el piloto automático.</p>
+    <p class="q">Para hablar después: ¿qué pasa cuando dejamos que una máquina decida por todos?</p>
+  </div>
+</section>
+
+<!-- ===== LO QUE VIENE ===== -->
+<section class="screen" id="viene" data-title="Lo que viene">
+  <h2>Lo que viene</h2>
+  <p class="meta">Solo los temas, sin adelantar las actividades</p>
+
+  <ul class="clean">
+    <li><b>Al empezar el segundo trimestre:</b> cada alumno hará su portafolio del primer trimestre, comparando lo que pensaba en septiembre con lo que sabe ahora.</li>
+    <li><b>Segundo trimestre:</b> cómo aprenden las máquinas y por qué se equivocan; cuándo los datos son injustos; qué sabe la máquina de nosotros; un primer chatbot preparado por el profesor y un primer proyecto con Scratch.</li>
+    <li><b>Tercer trimestre:</b> quién decide cómo funciona la IA y para qué puede servir a las personas.</li>
+    <li><b>En mayo:</b> el stand de 6.º en la Feria de la Ciencia de Sevilla.</li>
+  </ul>
+</section>
+
+</main>
+
+<nav id="bar" aria-label="Navegación">
+  <button id="back">← Volver</button>
+  <button id="btnhome" aria-label="Inicio">🏠</button>
+  <button id="next">Siguiente →</button>
+</nav>
+
+<footer id="lic">
+  <div class="full">
+    <div>© Luis Gómez Peñalver · CEIP San Fernando, Fuente del Rey, Dos Hermanas (Sevilla) · 2026</div>
+    <div>Proyecto IA en primarIA · Este material se distribuye bajo licencia <span class="cc">cc</span><b>CC BY-NC-SA 4.0</b></div>
+  </div>
+  <div class="short">© Luis Gómez Peñalver · IA en primarIA · CEIP San Fernando · <span class="cc">cc</span><b>CC BY-NC-SA 4.0</b></div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var order=['inicio','s4','s5','s6','s7','s8','s9','walle','feria','safe','videos','casa','viene'];
+  var fullFooter={inicio:1,casa:1,viene:1};
+  var cur='inicio', hist=[];
+  var bar=document.getElementById('bar'), lic=document.getElementById('lic');
+  var main=document.querySelector('main');
+  var next=document.getElementById('next'), back=document.getElementById('back');
+
+  function show(id){
+    var screens=document.querySelectorAll('.screen');
+    for(var i=0;i<screens.length;i++){screens[i].classList.toggle('on',screens[i].id===id);}
+    cur=id;
+    main.scrollTop=0;
+    bar.classList.toggle('on',id!=='inicio');
+    lic.classList.toggle('isfull',!!fullFooter[id]);
+    var idx=order.indexOf(id);
+    next.disabled=(idx===order.length-1);
+    document.title='IA en primarIA · '+document.getElementById(id).getAttribute('data-title');
+  }
+  function go(id){ if(id===cur) return; hist.push(cur); show(id); }
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-go]');
+    if(t){go(t.getAttribute('data-go'));return;}
+    var r=e.target.closest('.rev');
+    if(r){
+      var open=r.getAttribute('aria-expanded')==='true';
+      r.setAttribute('aria-expanded',open?'false':'true');
+      r.nextElementSibling.classList.toggle('on',!open);
+    }
+  });
+  document.getElementById('btnhome').addEventListener('click',function(){hist=[];show('inicio');});
+  back.addEventListener('click',function(){ show(hist.length?hist.pop():'inicio'); });
+  next.addEventListener('click',function(){
+    var idx=order.indexOf(cur);
+    if(idx<order.length-1){ hist.push(cur); show(order[idx+1]); }
+  });
+
+  show('inicio');
+})();
+</script>
+</body>
+</html>
